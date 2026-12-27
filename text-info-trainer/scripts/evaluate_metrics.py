@@ -221,14 +221,14 @@ def main() -> None:
             "voice_within_60_estimated": sec <= MAX_VOICE_SEC,
             "both_within_limits": (w <= MAX_TEXT_LIMIT and sec <= MAX_VOICE_SEC),
         }, ensure_ascii=False, indent=2))
-    elif len(args) == 2 and args[0] == "--input":
+        return
+    if len(args) == 2 and args[0] == "--input":
         with open(args[1], "r", encoding="utf-8-sig") as f:
             payload = json.load(f)
-        print(json.dumps(evaluate(payload), ensure_ascii=False, indent=2))
     else:
         raw = sys.stdin.read()
         payload = json.loads(raw) if raw.strip() else {}
-        print(json.dumps(evaluate(payload), ensure_ascii=False, indent=2))
+    print(json.dumps(evaluate(payload), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
